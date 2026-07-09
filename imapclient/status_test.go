@@ -15,6 +15,8 @@ func TestStatus(t *testing.T) {
 	options := imap.StatusOptions{
 		NumMessages: true,
 		NumUnseen:   true,
+		UIDNext:     true,
+		UIDValidity: true,
 	}
 	data, err := client.Status("INBOX", &options).Wait()
 	if err != nil {
@@ -23,10 +25,14 @@ func TestStatus(t *testing.T) {
 
 	wantNumMessages := uint32(1)
 	wantNumUnseen := uint32(1)
+	wantUIDNext := imap.UID(2)
+	wantUIDValidity := uint32(1)
 	want := &imap.StatusData{
 		Mailbox:     "INBOX",
 		NumMessages: &wantNumMessages,
 		NumUnseen:   &wantNumUnseen,
+		UIDNext:     &wantUIDNext,
+		UIDValidity: &wantUIDValidity,
 	}
 	if !reflect.DeepEqual(data, want) {
 		t.Errorf("Status() = %#v but want %#v", data, want)

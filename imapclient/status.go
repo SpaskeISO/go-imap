@@ -129,9 +129,11 @@ func readStatusAttVal(dec *imapwire.Decoder, data *imap.StatusData) error {
 	case "UIDNEXT":
 		var uidNext imap.UID
 		ok = dec.ExpectUID(&uidNext)
-		data.UIDNext = uidNext
+		data.UIDNext = &uidNext
 	case "UIDVALIDITY":
-		ok = dec.ExpectNumber(&data.UIDValidity)
+		var uidValidity uint32
+		ok = dec.ExpectNumber(&uidValidity)
+		data.UIDValidity = &uidValidity
 	case "UNSEEN":
 		var num uint32
 		ok = dec.ExpectNumber(&num)
@@ -158,7 +160,9 @@ func readStatusAttVal(dec *imapwire.Decoder, data *imap.StatusData) error {
 		ok = dec.ExpectNumber64(&storage)
 		data.DeletedStorage = &storage
 	case "HIGHESTMODSEQ":
-		ok = dec.ExpectModSeq(&data.HighestModSeq)
+		var modSeq uint64
+		ok = dec.ExpectModSeq(&modSeq)
+		data.HighestModSeq = &modSeq
 	default:
 		if !dec.DiscardValue() {
 			return dec.Err()

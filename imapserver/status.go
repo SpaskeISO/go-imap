@@ -58,10 +58,10 @@ func (c *Conn) writeStatus(data *imap.StatusData, options *imap.StatusOptions) e
 		listEnc.Item().Atom("MESSAGES").SP().Number(*data.NumMessages)
 	}
 	if options.UIDNext {
-		listEnc.Item().Atom("UIDNEXT").SP().UID(data.UIDNext)
+		listEnc.Item().Atom("UIDNEXT").SP().UID(*data.UIDNext)
 	}
 	if options.UIDValidity {
-		listEnc.Item().Atom("UIDVALIDITY").SP().Number(data.UIDValidity)
+		listEnc.Item().Atom("UIDVALIDITY").SP().Number(*data.UIDValidity)
 	}
 	if options.NumUnseen {
 		listEnc.Item().Atom("UNSEEN").SP().Number(*data.NumUnseen)

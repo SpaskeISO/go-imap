@@ -23,13 +23,13 @@ type StatusData struct {
 
 	NumMessages *uint32
 	NumRecent   *uint32 // Obsolete, IMAP4rev1 only. Server-only, not supported in imapclient.
-	UIDNext     UID
-	UIDValidity uint32
+	UIDNext     *UID
+	UIDValidity *uint32
 	NumUnseen   *uint32
 	NumDeleted  *uint32
 	Size        *int64
 
 	AppendLimit    *uint32
 	DeletedStorage *int64
-	HighestModSeq  uint64
+	HighestModSeq  *uint64
 }

@@ -77,10 +77,12 @@ func (mbox *Mailbox) statusDataLocked(options *imap.StatusOptions) *imap.StatusD
 		data.NumMessages = &num
 	}
 	if options.UIDNext {
-		data.UIDNext = mbox.uidNext
+		tmp := mbox.uidNext
+		data.UIDNext = &tmp
 	}
 	if options.UIDValidity {
-		data.UIDValidity = mbox.uidValidity
+		tmp := mbox.uidValidity
+		data.UIDValidity = &tmp
 	}
 	if options.NumUnseen {
 		num := uint32(len(mbox.l)) - mbox.countByFlagLocked(imap.FlagSeen)
